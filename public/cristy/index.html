@@ -309,7 +309,6 @@ function loop(t){
 requestAnimationFrame(loop);
 
 // ---------- music: celesta + soft pad + reverb, all synthesized (no files) ----------
-// Background tune: "Noche de paz" (Stille Nacht, Gruber 1818, public domain), music-box style.
 let ac, master, verb, musicOn = true, musicTimer;
 const hz = m => 440 * 2 ** ((m - 69) / 12);
 function audio(){
@@ -343,24 +342,61 @@ function pad(notes, t, dur, vel = .028){ // warm string-like pad, slow swell
     o.connect(g).connect(f); o.start(t); o.stop(t + dur + .7);
   }));
 }
-// melody as [midi, beats]; 0 = rest. Three beats per bar.
-const G4=67,A4=69,B4=71,C5=72,D5=74,E5=76,F5=77,E4=64,F4=65,D4=62,C4=60;
-const MEL = [[G4,1.5],[A4,.5],[G4,1],[E4,3],[G4,1.5],[A4,.5],[G4,1],[E4,3],[D5,2],[D5,1],[B4,3],[C5,2],[C5,1],[G4,3],
-  [A4,2],[A4,1],[C5,1.5],[B4,.5],[A4,1],[G4,1.5],[A4,.5],[G4,1],[E4,3],[A4,2],[A4,1],[C5,1.5],[B4,.5],[A4,1],[G4,1.5],[A4,.5],[G4,1],[E4,3],
-  [D5,2],[D5,1],[F5,1.5],[D5,.5],[B4,1],[C5,3],[E5,3],[C5,1.5],[G4,.5],[E4,1],[G4,1.5],[F4,.5],[D4,1],[C4,3],[0,3]];
-const C=[48,55,64], F=[53,60,69], Gs=[43,59,65,74-12]; // chord voicings (bass + upper)
-const CHORDS = [C,C,C,C,Gs,Gs,C,C,F,F,C,C,F,F,C,C,Gs,Gs,C,C,C,Gs,C,C]; // one per bar
-const BEAT = .64, LOOP = 24 * 3 * BEAT;
+// "Jingle Bells" (Pierpont 1857, public domain): bells melody, soft swing, jazz voicings.
+const E=76,G=79,C=72,D=74,F=77;
+const MEL = [ // [midi, beats], 4/4
+  [E,1],[E,1],[E,2], [E,1],[E,1],[E,2], [E,1],[G,1],[C,1.5],[D,.5], [E,4],
+  [F,1],[F,1],[F,1.5],[F,.5], [F,1],[E,1],[E,1],[E,.5],[E,.5], [E,1],[D,1],[D,1],[E,1], [D,2],[G,2],
+  [E,1],[E,1],[E,2], [E,1],[E,1],[E,2], [E,1],[G,1],[C,1.5],[D,.5], [E,4],
+  [F,1],[F,1],[F,1.5],[F,.5], [F,1],[E,1],[E,1],[E,.5],[E,.5], [G,1],[G,1],[F,1],[D,1], [C,4]];
+const V = { // bass root + soft rootless jazz voicing
+  Cmaj9:[48,[52,55,59,62]], Am9:[45,[55,59,60,64]], Dm9:[50,[53,57,60,64]], G13:[43,[53,57,59,64]],
+  Fmaj9:[41,[52,55,57,64]], Em9:[40,[55,59,62,66]], A13:[45,[55,61,64,66]], D9:[50,[54,57,60,64]], C69:[48,[52,57,62,67]]};
+const PROG = [['Cmaj9',4],['Am9',4],['Dm9',2],['G13',2],['Cmaj9',4], ['Fmaj9',4],['Em9',2],['A13',2],['D9',4],['Dm9',2],['G13',2],
+              ['Cmaj9',4],['Am9',4],['Dm9',2],['G13',2],['Cmaj9',2],['A13',2], ['Fmaj9',4],['Em9',2],['A13',2],['Dm9',2],['G13',2],['C69',4]];
+const BEAT = .56, LOOP = 64 * BEAT, SW = .62; // SW = swing ratio for off-beat eighths
+const swing = b => Math.floor(b) + ((b % 1) === .5 ? SW : (b % 1)); // move "and" later -> laid-back swing
+function keys(notes, t, vel){ // soft electric-piano comp (sine + bell-ish overtone)
+  notes.forEach(m => [[1, 1], [3, .08]].forEach(([mul, a]) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = hz(m) * mul;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel * a, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + 2.2 / mul);
+    o.connect(g); out(g, .6); o.start(t); o.stop(t + 2.3);
+  }));
+}
+function bass(m, t, vel = .14){ // round upright-ish pluck
+  const o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter();
+  o.type = 'triangle'; o.frequency.value = hz(m); f.type = 'lowpass'; f.frequency.value = 500;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .9);
+  o.connect(f).connect(g); out(g, .9); o.start(t); o.stop(t + 1);
+}
+let noise;
+function jingle(t, vel){ // tiny sleigh-bell shake: high-passed noise burst
+  if (!noise){ noise = ac.createBuffer(1, ac.sampleRate * .2, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random()*2-1; }
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = noise; f.type = 'bandpass'; f.frequency.value = 9000; f.Q.value = 1.2;
+  g.gain.setValueAtTime(vel, t); g.gain.exponentialRampToValueAtTime(.0001, t + .12);
+  s.connect(f).connect(g); out(g, .5); s.start(t); s.stop(t + .15);
+}
 function scheduleSong(t0){
-  let t = t0;
-  for (const [m, b] of MEL){ if (m) bell(m + 12, t, .13, 2.6); t += b * BEAT; }  // an octave up = music box
-  CHORDS.forEach((ch, i) => { const bt = t0 + i * 3 * BEAT;
-    pad(ch.slice(1), bt, 3 * BEAT); bell(ch[0], bt, .05, 3.5); });           // soft bass on each bar
+  let b = 0;
+  for (const [m, d] of MEL){ const t = t0 + swing(b) * BEAT;
+    bell(m, t, .095, 2.2); bell(m + 12, t + .004, .018, 1.2); b += d; } // bells: main + faint octave sparkle
+  b = 0;
+  for (const [name, d] of PROG){ const [root, up] = V[name];
+    for (let k = 0; k < d; k++){ const t = t0 + (b + k) * BEAT;
+      bass(k % 2 ? root + 7 : root, t, k ? .09 : .13);                  // two-feel: root, fifth
+      if (k === 0) keys(up, t, .022);                                     // comp on the downbeat
+      if (k === 1) keys(up, t0 + (b + 1 + SW) * BEAT, .014);              // ...and a soft swung push
+      jingle(t + (k % 2 ? 0 : SW * BEAT), k % 2 ? .05 : .025);           // bells on 2 & 4, ghost on swung "and"
+    }
+    b += d;
+  }
 }
 function startMusic(delay){
   const a = audio(), first = a.currentTime + delay; let next = first;
   master.gain.cancelScheduledValues(a.currentTime);
-  master.gain.setValueAtTime(master.gain.value, a.currentTime); master.gain.linearRampToValueAtTime(.55, a.currentTime + 2.5);
+  master.gain.setValueAtTime(master.gain.value, a.currentTime); master.gain.linearRampToValueAtTime(.85, a.currentTime + 2.5);
   scheduleSong(next); next += LOOP;
   clearInterval(musicTimer);
   musicTimer = setInterval(() => { if (next - a.currentTime < 4){ scheduleSong(next); next += LOOP; } }, 1000);
@@ -368,7 +404,7 @@ function startMusic(delay){
 function chime(){ // opening sparkle: harp-like rising Cmaj9 arpeggio + high twinkles
   try{
     const a = audio(); a.resume(); const t = a.currentTime + .05;
-    master.gain.setValueAtTime(Math.max(master.gain.value, .55), a.currentTime);
+    master.gain.setValueAtTime(Math.max(master.gain.value, .7), a.currentTime);
     [60, 64, 67, 71, 74, 76, 79, 83, 86, 88].forEach((m, i) => bell(m, t + i * .075, .12 - i * .005, 3));
     [96, 100, 103].forEach((m, i) => bell(m, t + .9 + i * .12, .04, 1.6));
     pad([60, 64, 67, 71], t, 2.2, .03);
