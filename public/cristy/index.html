@@ -102,6 +102,11 @@
   .gift .b{color:var(--rose)}.gift .x{color:var(--gold)}
   .finale h2{font-weight:400;font-style:italic;font-size:clamp(38px,10vw,64px);line-height:1}
   .finale p{margin-top:2vh;font-family:"Caveat",cursive;font-size:24px;color:var(--muted)}
+  #mute{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:70;
+    width:44px;height:44px;border-radius:50%;border:1px solid #e9c27a66;background:#0a0d1ccc;color:var(--gold);font-size:18px;cursor:pointer;
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .8s}
+  #mute.show{opacity:1;pointer-events:auto}
+  #mute.off{color:var(--muted);text-decoration:line-through}
   .again{margin-top:5vh;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
 
   .spark{position:fixed;pointer-events:none;z-index:60;color:var(--gold);font-family:"JetBrains Mono",monospace;animation:spark 1.1s ease-out forwards}
@@ -113,6 +118,7 @@
 <body class="locked">
 <canvas id="snow"></canvas>
 <div class="grain"></div>
+<button id="mute" aria-label="Silenciar música">♪</button>
 <main>
   <header class="hero" id="hero">
     <p class="kicker">amiga secreta · navidad 2026</p>
@@ -302,25 +308,84 @@ function loop(t){
 }
 requestAnimationFrame(loop);
 
-// ---------- music box chime (WebAudio, no files) ----------
-function chime(){
+// ---------- music: celesta + soft pad + reverb, all synthesized (no files) ----------
+// Background tune: "Noche de paz" (Stille Nacht, Gruber 1818, public domain), music-box style.
+let ac, master, verb, musicOn = true, musicTimer;
+const hz = m => 440 * 2 ** ((m - 69) / 12);
+function audio(){
+  if (ac) return ac;
+  if (navigator.audioSession) try{ navigator.audioSession.type = 'playback'; }catch(e){} // iOS: play even on silent switch
+  ac = new (window.AudioContext || window.webkitAudioContext)();
+  master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+  // generated reverb tail (3.2 s of decaying stereo noise)
+  verb = ac.createConvolver(); const len = ac.sampleRate * 3.2, ir = ac.createBuffer(2, len, ac.sampleRate);
+  for (let c = 0; c < 2; c++){ const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random()*2-1) * (1 - i/len) ** 2.6; }
+  verb.buffer = ir; const wet = ac.createGain(); wet.gain.value = .55; verb.connect(wet).connect(master);
+  document.addEventListener('visibilitychange', () => document.hidden ? ac.suspend() : musicOn && ac.resume());
+  return ac;
+}
+function out(node, dry = .7){ const g = ac.createGain(); g.gain.value = dry; node.connect(g).connect(master); node.connect(verb); }
+function bell(m, t, vel = .16, len = 2.4){ // celesta / music-box: sine partials with fast decay
+  [[1, 1], [2, .35], [4.02, .12], [6.1, .04]].forEach(([mul, a]) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = hz(m) * mul;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel * a, t + .006);
+    g.gain.exponentialRampToValueAtTime(.0001, t + len / mul ** .5);
+    o.connect(g); out(g); o.start(t); o.stop(t + len + .1);
+  });
+}
+function pad(notes, t, dur, vel = .028){ // warm string-like pad, slow swell
+  const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900; out(f, .5);
+  notes.forEach(m => [-4, 4].forEach(det => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'triangle'; o.frequency.value = hz(m); o.detune.value = det;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel, t + dur * .35); g.gain.linearRampToValueAtTime(0, t + dur + .6);
+    o.connect(g).connect(f); o.start(t); o.stop(t + dur + .7);
+  }));
+}
+// melody as [midi, beats]; 0 = rest. Three beats per bar.
+const G4=67,A4=69,B4=71,C5=72,D5=74,E5=76,F5=77,E4=64,F4=65,D4=62,C4=60;
+const MEL = [[G4,1.5],[A4,.5],[G4,1],[E4,3],[G4,1.5],[A4,.5],[G4,1],[E4,3],[D5,2],[D5,1],[B4,3],[C5,2],[C5,1],[G4,3],
+  [A4,2],[A4,1],[C5,1.5],[B4,.5],[A4,1],[G4,1.5],[A4,.5],[G4,1],[E4,3],[A4,2],[A4,1],[C5,1.5],[B4,.5],[A4,1],[G4,1.5],[A4,.5],[G4,1],[E4,3],
+  [D5,2],[D5,1],[F5,1.5],[D5,.5],[B4,1],[C5,3],[E5,3],[C5,1.5],[G4,.5],[E4,1],[G4,1.5],[F4,.5],[D4,1],[C4,3],[0,3]];
+const C=[48,55,64], F=[53,60,69], Gs=[43,59,65,74-12]; // chord voicings (bass + upper)
+const CHORDS = [C,C,C,C,Gs,Gs,C,C,F,F,C,C,F,F,C,C,Gs,Gs,C,C,C,Gs,C,C]; // one per bar
+const BEAT = .64, LOOP = 24 * 3 * BEAT;
+function scheduleSong(t0){
+  let t = t0;
+  for (const [m, b] of MEL){ if (m) bell(m + 12, t, .13, 2.6); t += b * BEAT; }  // an octave up = music box
+  CHORDS.forEach((ch, i) => { const bt = t0 + i * 3 * BEAT;
+    pad(ch.slice(1), bt, 3 * BEAT); bell(ch[0], bt, .05, 3.5); });           // soft bass on each bar
+}
+function startMusic(delay){
+  const a = audio(), first = a.currentTime + delay; let next = first;
+  master.gain.cancelScheduledValues(a.currentTime);
+  master.gain.setValueAtTime(master.gain.value, a.currentTime); master.gain.linearRampToValueAtTime(.55, a.currentTime + 2.5);
+  scheduleSong(next); next += LOOP;
+  clearInterval(musicTimer);
+  musicTimer = setInterval(() => { if (next - a.currentTime < 4){ scheduleSong(next); next += LOOP; } }, 1000);
+}
+function chime(){ // opening sparkle: harp-like rising Cmaj9 arpeggio + high twinkles
   try{
-    const ac = new (window.AudioContext || window.webkitAudioContext)();
-    const notes = [76, 79, 83, 88, 86, 83, 79, 81, 84, 88]; // original little arpeggio
-    notes.forEach((n, i) => {
-      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .17;
-      o.type = 'sine'; o.frequency.value = 440 * 2 ** ((n - 69) / 12);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + 1.4);
-      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 1.5);
-    });
+    const a = audio(); a.resume(); const t = a.currentTime + .05;
+    master.gain.setValueAtTime(Math.max(master.gain.value, .55), a.currentTime);
+    [60, 64, 67, 71, 74, 76, 79, 83, 86, 88].forEach((m, i) => bell(m, t + i * .075, .12 - i * .005, 3));
+    [96, 100, 103].forEach((m, i) => bell(m, t + .9 + i * .12, .04, 1.6));
+    pad([60, 64, 67, 71], t, 2.2, .03);
   }catch(e){}
 }
+const muteBtn = document.getElementById('mute');
+muteBtn.addEventListener('click', () => {
+  musicOn = !musicOn; muteBtn.classList.toggle('off', !musicOn);
+  muteBtn.setAttribute('aria-label', musicOn ? 'Silenciar música' : 'Activar música');
+  if (ac){ musicOn ? ac.resume() : ac.suspend(); }
+});
 
 // ---------- interactions ----------
 function open(){
   if (hero.classList.contains('opened')) return;
-  shake(1.3); chime(); burst(innerWidth/2, innerHeight/2, 26);
-  setTimeout(() => { hero.classList.add('opened'); document.body.classList.remove('locked'); fitGlobe(); }, 650);
+  shake(1.3); chime(); try{ startMusic(2.2); }catch(e){} burst(innerWidth/2, innerHeight/2, 26);
+  setTimeout(() => { hero.classList.add('opened'); muteBtn.classList.add('show'); document.body.classList.remove('locked'); fitGlobe(); }, 650);
 }
 document.getElementById('open').addEventListener('click', open);
 globe.addEventListener('click', e => { hero.classList.contains('opened') ? shake() : open(); });
