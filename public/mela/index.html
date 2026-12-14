@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para Mela</title>
+<meta name="claude:search" content="Una página de felicitación de graduación con un ramo de rosas en arte ASCII que se arma solo, en tonos rosa pastel. Se tocan las rosas para que vuelvan a florecer, se respira con una flor que crece, se pasan polaroids, se abre un sobre con una carta y al final se lanzan birretes al aire.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff2f6,#22111a);--bg2:light-dark(#fde0ea,#311826);--card:light-dark(#fffafc,#2c1622);
+ --ink:light-dark(#4a1d32,#fbe4ed);--soft:light-dark(#8e5670,#d9a9bd);--rose:light-dark(#d23f77,#f593b8);
+ --line:light-dark(#f3c4d4,#4e2a3c);--kraft:#fbe7d3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 19px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip;
+ background-image:radial-gradient(60vw 50vw at 85% 10%,light-dark(#ffd6e5,#3d1a2c) 0,transparent 70%),radial-gradient(50vw 40vw at 0% 60%,light-dark(#fbe3f3,#2e1427) 0,transparent 70%);background-attachment:fixed}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+main>section{max-width:1240px;margin:auto;padding:clamp(56px,9vw,120px) clamp(16px,4vw,48px)}
+h2{font-weight:400;font-style:italic;font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 .4em}
+.label{font:500 15px/1 "JetBrains Mono",monospace;color:var(--rose);margin:0 0 14px}
+.muted{color:var(--soft)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(12px,4vw,56px);max-width:1240px;margin:auto;padding:clamp(20px,4vw,48px)}
+.hello{font-style:italic;font-size:clamp(24px,3vw,32px);margin:0;color:var(--soft)}
+.name{display:block;font:400 clamp(104px,15vw,180px)/.95 "Great Vibes",cursive;color:var(--rose);margin:.05em 0 .1em -.04em}
+.name span{display:inline-block;opacity:0;animation:ink 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes ink{from{opacity:0;filter:blur(12px);transform:translateY(.25em) rotate(-6deg)}to{opacity:1;filter:none;transform:none}}
+.big{font-size:clamp(26px,3.4vw,40px);line-height:1.15;margin:0 0 .5em}
+.trust{font-size:clamp(19px,2vw,23px);font-style:italic;min-height:3.4em;margin:0}
+.trust .w{display:inline-block;opacity:0;transform:translateY(.4em);transition:opacity .5s,transform .5s}
+.trust .w.on{opacity:1;transform:none}
+.trust b{color:var(--rose);font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--rose);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px transparent;transform:scale(.8)}0%{box-shadow:0 0 0 0 light-dark(#d23f7755,#f593b855)}}
+.stage{display:grid;justify-items:center;gap:6px}
+#bq{width:min(100%,calc((100svh - 70px)*.733));display:block;cursor:pointer;touch-action:manipulation}
+.hint{font:14px "JetBrains Mono",monospace;color:var(--soft);margin:0}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);text-align:center;padding-top:36px;min-height:0}.chip{margin-top:14px}#bq{width:min(100%,520px)}}
+
+/* day */
+.day{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.count{font-size:clamp(54px,9vw,104px);line-height:1;font-weight:300;color:var(--rose);margin:.1em 0 .15em;font-variant-numeric:tabular-nums}
+.steps{list-style:none;margin:0;padding:0;border-left:2px dashed var(--line)}
+.steps li{position:relative;padding:4px 0 26px 28px;opacity:.55;transition:opacity .4s}
+.steps li::before{content:"";position:absolute;left:-9px;top:10px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.steps li.now{opacity:1}.steps li.now::before{background:var(--rose);border-color:var(--rose);animation:pulse 1.6s infinite}
+.steps li.done{opacity:.8}.steps li.done::before{background:var(--line)}
+.steps time{font:600 15px "JetBrains Mono",monospace;color:var(--rose)}
+.steps h3{margin:2px 0 0;font-size:24px;font-weight:500}
+.steps p{margin:2px 0 0;color:var(--soft)}
+@media(max-width:820px){.day{grid-template-columns:minmax(0,1fr)}}
+
+/* breathe */
+.breathe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;background:var(--bg2);border-radius:32px;max-width:1240px}
+#br{width:100%;max-width:480px;display:block;margin:auto}
+.hold{margin-top:20px;padding:16px 28px;min-height:56px;border-radius:999px;border:0;background:var(--rose);color:#fff;font-size:18px;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none;transition:transform .2s}
+.hold.down{transform:scale(.96)}
+.mantra{font-size:clamp(22px,2.6vw,30px);font-style:italic;min-height:2.6em;margin:18px 0 0;transition:opacity .6s}
+#cue{font:15px "JetBrains Mono",monospace;color:var(--rose);margin:16px 0 0;min-height:1.4em}
+@media(max-width:820px){.breathe{grid-template-columns:minmax(0,1fr);text-align:center;margin-inline:12px}}
+
+/* then & now */
+.then{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.road{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(8px,2vw,22px)}
+.stk{margin:0;text-align:center;transition:transform .35s cubic-bezier(.3,1.6,.5,1);transform:rotate(var(--r));cursor:grab;touch-action:manipulation}
+.stk img{display:block;width:clamp(110px,15vw,180px);height:auto;filter:drop-shadow(0 8px 14px light-dark(#c0507a33,#0008));border-radius:6px}
+.stk.now img{width:clamp(150px,19vw,230px);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:92% 30%;border:8px solid #fff;border-bottom-width:30px;border-radius:2px}
+.stk figcaption{font:14px "JetBrains Mono",monospace;color:var(--soft);margin-top:8px}
+.stk:hover,.stk.pop{transform:rotate(0) scale(1.08) translateY(-6px)}
+.arrow{font:700 22px "JetBrains Mono",monospace;color:var(--rose);animation:nudge 1.4s infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+@media(max-width:820px){.then{grid-template-columns:minmax(0,1fr)}.road{gap:6px}.arrow{display:none}}
+
+/* polaroids */
+.us{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.pile{position:relative;height:clamp(380px,46vw,480px);display:grid;place-items:center}
+.pol{position:absolute;inset:0;margin:auto;height:fit-content;width:min(78%,320px);background:#fff;padding:12px 12px 0;box-shadow:0 14px 30px light-dark(#b8406a2b,#0009);transform:rotate(var(--r));cursor:pointer;border-radius:3px}
+.pol img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.pol figcaption{font:400 30px/1 "Great Vibes",cursive;color:#7c2a4c;text-align:center;padding:14px 0 16px}
+@media(max-width:820px){.us{grid-template-columns:minmax(0,1fr)}}
+
+/* letter */
+.mail{display:grid;justify-items:center;text-align:center}
+.env{position:relative;width:min(92vw,520px);aspect-ratio:3/2;border:0;padding:0;background:light-dark(#f7b9cd,#6b2e48);border-radius:10px;box-shadow:0 20px 40px light-dark(#c2507a33,#0009);perspective:900px;margin-top:20px;transition:margin-top .9s cubic-bezier(.5,0,.2,1)}
+.env.open{margin-top:calc(min(92vw,520px)*.43 + 20px)}
+.env::before{content:"";position:absolute;inset:0;border-radius:10px;background:light-dark(#f3a7c0,#5c2640);clip-path:polygon(0 100%,50% 45%,100% 100%)}
+.flap{position:absolute;inset:0 0 auto;height:62%;background:light-dark(#ee98b6,#7a3554);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s cubic-bezier(.5,0,.2,1);z-index:2;border-radius:10px 10px 0 0}
+.seal{position:absolute;left:50%;top:62%;translate:-50% -50%;z-index:3;width:64px;height:64px;border-radius:50%;background:#c8336c;color:#fff;font:400 34px/64px "Great Vibes",cursive;box-shadow:0 4px 10px #0003;transition:opacity .4s,scale .4s}
+.env .tap{position:absolute;bottom:14px;left:0;right:0;font:14px "JetBrains Mono",monospace;color:light-dark(#7c2a4c,#fbe4ed)}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .seal{opacity:0;scale:1.6}
+.wrapL{display:grid;grid-template-rows:0fr;transition:grid-template-rows 1.2s cubic-bezier(.3,.7,.2,1);width:min(100%,680px)}
+.wrapL.open{grid-template-rows:1fr}
+.wrapL>div{overflow:hidden}
+.letter{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(24px,5vw,56px);margin:28px 0 4px;font-size:18px;font-size:20px;line-height:1.7}
+.letter p{margin:0 0 1.1em}.letter .to{margin-bottom:.4em}
+.letter .to,.letter .sign{font:400 38px/1.2 "Great Vibes",cursive;color:var(--rose)}
+.letter em{color:var(--rose)}
+
+/* finale */
+.fin{text-align:center;padding-bottom:140px!important}
+.fin h2{font:400 clamp(64px,11vw,140px)/1 "Great Vibes",cursive;color:var(--rose);font-style:normal}
+.throw{margin-top:26px;padding:18px 34px;min-height:56px;border-radius:999px;border:2px solid var(--rose);background:transparent;color:var(--rose);font-size:19px;transition:background .2s,color .2s}
+.throw:hover{background:var(--rose);color:#fff}
+footer{text-align:center;font:13px "JetBrains Mono",monospace;color:var(--soft);padding:0 16px 40px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.name span,.trust .w{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+ <header class="hero">
+  <div>
+   <p class="hello" data-t="saludo"></p>
+   <h1 style="margin:0"><span class="name" id="name"></span></h1>
+   <p class="big" data-t="dia"></p>
+   <p class="trust" id="trust" data-t="confia"></p>
+   <p class="chip"><span class="dot"></span><span id="chip"></span></p>
+  </div>
+  <div class="stage">
+   <canvas id="bq" role="img" aria-label="Un ramo de rosas rosas, durazno y lila en arte ASCII, envuelto en papel rosa con un moño y una etiqueta. Toca una rosa para que vuelva a florecer."></canvas>
+   <p class="hint" data-t="pista"></p>
+  </div>
+ </header>
+
+ <section class="day">
+  <div class="rv">
+   <p class="label" data-t="horario.etiqueta"></p>
+   <h2 id="dayT"></h2>
+   <p class="count" id="count"></p>
+   <p class="muted" id="dayS"></p>
+  </div>
+  <ol class="steps rv" id="steps"></ol>
+ </section>
+
+ <section class="breathe rv">
+  <div><canvas id="br" aria-hidden="true"></canvas></div>
+  <div>
+   <p class="label" data-t="respira.etiqueta"></p>
+   <h2 data-t="respira.titulo"></h2>
+   <p class="muted" data-t="respira.texto"></p>
+   <button class="hold" id="hold" data-t="respira.boton"></button>
+   <p id="cue" aria-live="polite"></p>
+   <p class="mantra" id="mantra"></p>
+  </div>
+ </section>
+
+ <section class="then">
+  <div class="rv">
+   <p class="label" data-t="pequena.etiqueta"></p>
+   <h2 data-t="pequena.titulo"></h2>
+   <div data-t="pequena.texto"></div>
+  </div>
+  <div class="road rv">
+   <figure class="stk" style="--r:-6deg"><img src="img/pequena1.png" alt="Mela de pequeña con toga y birrete rojos, sonriendo" width="210" height="219"><figcaption data-t="pequena.fotos.0"></figcaption></figure>
+   <figure class="stk" style="--r:5deg"><img src="img/pequena2.png" alt="Mela de pequeña con toga roja y birrete, mirada seria" width="220" height="220"><figcaption data-t="pequena.fotos.1"></figcaption></figure>
+   <span class="arrow" aria-hidden="true">→</span>
+   <figure class="stk now" style="--r:-3deg"><img src="img/1.webp" alt="Mela hoy, sonriendo con lentes" width="1004" height="753"><figcaption data-t="pequena.fotos.2"></figcaption></figure>
+  </div>
+ </section>
+
+ <section class="us">
+  <div class="pile rv" id="pile" aria-label="Fotos juntos. Toca para pasar a la siguiente.">
+   <figure class="pol" style="--r:5deg"><img src="img/3.png" alt="Selfie de los dos con globos azules" width="565" height="753"><figcaption data-t="nosotros.fotos.2"></figcaption></figure>
+   <figure class="pol" style="--r:-4deg"><img src="img/2.webp" alt="Selfie de los dos de noche bajo las luces de un jardín" width="1004" height="753"><figcaption data-t="nosotros.fotos.1"></figcaption></figure>
+   <figure class="pol" style="--r:2deg"><img src="img/1.webp" alt="Selfie de los dos en una noche de fiesta" width="1004" height="753"><figcaption data-t="nosotros.fotos.0"></figcaption></figure>
+  </div>
+  <div class="rv">
+   <p class="label" data-t="nosotros.etiqueta"></p>
+   <h2 data-t="nosotros.titulo"></h2>
+   <p data-t="nosotros.texto"></p>
+  </div>
+ </section>
+
+ <section class="mail">
+  <p class="label rv" data-t="carta.etiqueta"></p>
+  <h2 class="rv" data-t="carta.titulo"></h2>
+  <button class="env rv" id="env" aria-expanded="false" aria-controls="wl"><span class="flap"></span><span class="seal" data-t="carta.sello"></span><span class="tap" data-t="carta.abrir"></span></button>
+  <div class="wrapL" id="wl"><div>
+   <article class="letter" id="letter"></article>
+  </div></div>
+ </section>
+
+ <section class="fin">
+  <p class="label rv" data-t="final.etiqueta"></p>
+  <h2 class="rv" data-t="final.titulo"></h2>
+  <p class="rv" style="font-size:clamp(22px,2.6vw,28px);font-style:italic;max-width:30ch;margin:0 auto" data-t="final.texto"></p>
+  <button class="throw rv" id="throw" data-t="final.boton"></button>
+ </section>
+</main>
+<footer data-t="pie"></footer>
+
+<script>
+{
+/* =====================================================================
+   ✏️  TEXTOS  ·  cambia aquí todo lo que dice la página.
+   Puedes usar <b>negrita</b> y <em>cursiva</em> dentro de los textos.
+   ===================================================================== */
+const TEXTO={
+ saludo:'Hola,',
+ nombre:'Mela',
+ dia:'hoy es tu día especial.',
+ confia:'todo va a salir muy bien. <b>confía en ti.</b>',
+ etiqueta:'confía en ti',            // la etiqueta que cuelga del ramo
+ pista:'toca una rosa ✿ mueve el ramo',
+
+ // fechas: [año, mes (enero = 0, diciembre = 11), día, hora, minuto]
+ sustentacion:[2026,11,14,11,30],
+ comida:[2026,11,14,13,30],
+
+ horario:{
+  etiqueta:'tu día, paso a paso',
+  pasos:[   // [hora, título, texto]
+   ['ahora','Respirar','Tienes todo lo que necesitas. Lo trajiste tú.'],
+   ['11:30','Sustentación','Tu momento. Nadie conoce esta tesis como tú.'],
+   ['1:30 pm','Comida en Doble Filo','A celebrar con los tuyos, sin prisa.'],
+   ['después','Todo lo que viene','Y viene bonito.'],
+  ],
+  // lo que cambia solo según la hora. {t} = tiempo que falta
+  antes:   {titulo:'Ya casi.',     grande:'{t}',             sub:'para tu gran día.',                                        chip:'faltan {t}'},
+  manana:  {titulo:'Faltan',       grande:'{t}',             sub:'para tu sustentación. Desayuna algo, aunque sean nervios con pan.', chip:'faltan {t} para tu sustentación'},
+  durante: {titulo:'Ahora mismo',  grande:'estás brillando', sub:'aunque no lo sientas. Respira, tú sabes esto.',            chip:'ahora mismo estás sustentando ✦'},
+  comida:  {titulo:'Lo hiciste.',  grande:'a comer rico',    sub:'en Doble Filo, con los tuyos. Brindo por ti.',             chip:'ya lo hiciste. a celebrar ✦'},
+  despues: {titulo:'Lo lograste.', grande:'para siempre',    sub:'Este día ya es tuyo.',                                     chip:'lo lograste ♡'},
+ },
+
+ respira:{
+  etiqueta:'antes de entrar',
+  titulo:'Respira conmigo.',
+  texto:'Mantén presionado mientras inhalas. Suelta cuando exhales. La flor respira contigo.',
+  boton:'mantén presionado ✿',
+  inhala:'inhala…', sosten:'sostén… y suelta', exhala:'exhala…', otra:'otra vez, si quieres ✿',
+ },
+ mantras:[
+  'Te preparaste para esto.',
+  'Nadie conoce tu tesis como tú.',
+  'Está bien tener nervios. También vas a estar bien.',
+  'Si te trabas, respiras y sigues. Nadie se acuerda de eso.',
+  'Lo más difícil ya lo hiciste: llegar hasta aquí.',
+  'La niña de la toga chiquita estaría orgullosísima.',
+ ],
+
+ pequena:{
+  etiqueta:'de dónde vienes',
+  titulo:'De la toga chiquita a hoy.',
+  texto:[
+   'Hace años alguien te puso un birrete que te quedaba grande y te pidió que sonrieras para la foto. Lo hiciste dos veces, con esa carita seria de quien ya sabía que iba en serio.',
+   'Hoy el birrete ya te queda. Y la sonrisa no es para la foto: es tuya, porque te la ganaste.',
+  ],
+  fotos:['la primera','la segunda','la de hoy ♡'],
+ },
+
+ nosotros:{
+  etiqueta:'nosotros',
+  titulo:'Mis fotos favoritas tienen algo en común.',
+  texto:'Sales tú. Toca la de arriba para pasar a la siguiente; ninguna se va, solo se acomoda atrás.',
+  fotos:['esa noche ✦','luces de jardín','entre globos azules'],
+ },
+
+ carta:{
+  etiqueta:'algo para leer con calma',
+  titulo:'Te escribí.',
+  sello:'M',
+  abrir:'toca para abrir',
+  saludo:'Mela,',
+  parrafos:[
+   'Hoy no te voy a decir que no te pongas nerviosa, porque te conozco y te vas a poner igual. Solo quiero que te acuerdes de algo cuando estés ahí adelante: <em>nadie en ese salón conoce tu tesis como tú</em>. Nadie más se desveló tus noches ni reescribió tus párrafos. Eso ya es tuyo.',
+   'Si te trabas, respiras y sigues. Nadie se acuerda de eso. De lo que sí se acuerdan es de cómo hablas de lo que te importa, y cuando hablas de lo que te importa brillas.',
+   'Me encanta verte así, contenta y un poquito asustada, a punto de cerrar algo enorme. Y me gusta todavía más que me dejes estar cerca para verlo.',
+   'No sé si existe una palabra exacta para lo que somos, pero sí sé que hoy quiero ser el que aplauda más fuerte.',
+   'Disfruta tu día. Te lo ganaste, todo.',
+  ],
+  firma:'Sebas',
+ },
+
+ final:{
+  etiqueta:'14 · 12 · 2026',
+  titulo:'¡Felicidades!',
+  texto:'La sustentación no es para demostrar nada. Ya lo hiciste. Hoy solo vienes a contarlo.',
+  boton:'lanza los birretes ✦',
+  otra:'¡otra vez! ✦',
+ },
+ pie:'hecho con cariño por Sebas, para Mela',
+};
+/* ============================ fin de textos ============================ */
+
+const pick=p=>p.split('.').reduce((o,k)=>o?.[k],TEXTO);
+document.querySelectorAll('[data-t]').forEach(el=>{const v=pick(el.dataset.t);el.innerHTML=Array.isArray(v)?v.map(x=>`<p>${x}</p>`).join(''):v??''});
+document.getElementById('steps').innerHTML=TEXTO.horario.pasos.map(([h,t,p])=>`<li><time>${h}</time><h3>${t}</h3><p>${p}</p></li>`).join('');
+const K=TEXTO.carta;document.getElementById('letter').innerHTML=`<p class="to">${K.saludo}</p>${K.parrafos.map(p=>`<p>${p}</p>`).join('')}<p class="sign">${K.firma}</p>`;
+document.title='Para '+TEXTO.nombre;
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const ease=x=>1-(1-clamp(x,0,1))**3;
+const prog=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const ramp=(a,b,n)=>{const A=hex(a),B=hex(b);return Array.from({length:n},(_,i)=>'rgb('+A.map((v,j)=>Math.round(v+(B[j]-v)*i/(n-1))).join(',')+')')};
+const P={blush:ramp('#f6a3c0','#c13a6c',6),peach:ramp('#f9b79c','#cf5a43',6),lilac:ramp('#d6aef0','#8549b0',6),butter:ramp('#f5cf74','#c98a1c',6),coral:ramp('#f9a7a7','#cc4b5c',6),leaf:ramp('#a6d199','#3f7d4b',6),euc:ramp('#b3d6c8','#4f8a78',6),wrap:ramp('#f7c3d3','#d97a9c',6),back:ramp('#f8d6e1','#e9a6bd',6),rib:ramp('#f08fb2','#ad2a58',6),gyp:ramp('#dcc6f0','#9b6cc6',4)};
+const HOT='#ff2f78',RAMP='.:-=+*%#@',POOL='1il!;:rtfjcvxz=+aeou0{}[]<>08B$#&%Q';
+const AS=.6;
+const dirc=a=>{const m=((a%Math.PI)+Math.PI)%Math.PI;return m<.39||m>2.75?'-':m<1.18?'\\':m<1.96?'|':'/'};
+const out={c:'',k:''};
+const set=(c,k)=>{out.c=c;out.k=k;return true};
+
+// ---------- audio ----------
+let ac=null;
+const chime=(f=660,d=.9,v=.08)=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(v,ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
+const NOTES=[523.25,587.33,659.25,783.99,880,1046.5];
+
+// ---------- shapes ----------
+function roseCell(dx,dy,r,p,spin,pal){
+ const R2=r*(.32+.68*p),d=Math.hypot(dx,dy*1.1)/R2;if(d>1)return false;
+ if(p<.12)return set(d<.5?'@':'0',pal[d<.5?5:3]);
+ if(d<.15)return set('@',pal[5]);
+ const a=Math.atan2(dy,dx),sp=Math.sin(a*2+d*(4+7*p)+spin);
+ if(d>.84)return set(dirc(Math.atan2(dy*1.1,dx)+Math.PI/2),pal[5]);
+ if(p>.35&&sp>.62)return set(' ',pal[0]);
+ if(Math.abs(sp)<.18)return set(dx<0?'(':')',pal[5]);
+ const s=clamp(.25+.55*(1-d)+.2*sp,0,.999);
+ return set('.:oO0%@'[Math.floor(s*7)],pal[1+Math.floor(s*5)]);
+}
+function leafCell(dx,dy,l,g){
+ const ca=Math.cos(l.a),sa=Math.sin(l.a),u=dx*ca+dy*sa,n=-dx*sa+dy*ca,L=l.L*g;
+ if(u<0||u>L)return false;const h=l.w*g*Math.sin(Math.PI*u/L);if(Math.abs(n)>h)return false;
+ if(Math.abs(n)<.3)return set(dirc(l.a),P.leaf[5]);
+ return set(dirc(l.a+(n>0?.7:-.7)),P.leaf[Math.abs(n)/h>.7?1:3]);
+}
+
+// ---------- bouquet ----------
+const C=66,R=54;
+const T={wrap:[.3,1.5],rib:1.6,tails:[1.7,2.3],green:[2.2,3.4],buds:[3.6,6],gyp:[5.8,7],open:7,stag:(11.8-7)/16,od:2.6,tag:13,gleam:[14.6,15.8],fall:15.2,fl:.6};
+const RP=[[-10,27],[-3.2,27.6],[4,27.1],[11,26.4],[-13.6,21.6],[-6.8,22.1],[.3,21.6],[7,22.2],[13.6,21.2],[-9.8,16.6],[-3.2,16],[3.6,16.3],[10.2,16.7],[-6,11.2],[.6,10.5],[7,11.3],[.3,5.9]];
+const KINDS=['blush','peach','lilac','blush','coral','butter','blush','lilac','peach','coral','blush','butter','lilac','peach','blush','coral','blush'];
+const roses=RP.map(([x,y],i)=>({x,y,r:3.3+rnd()*.4,pal:P[KINDS[i]],spin:rnd()*6.28,ap:T.buds[0]+i*(T.buds[1]-T.buds[0])/RP.length,op:T.open+i*T.stag,re:-99}));
+const leaves=[];
+for(let i=0;i<13;i++){const a=Math.PI+(i+.5)/13*Math.PI+(rnd()-.5)*.25;leaves.push({x:Math.cos(a)*10.5,y:19+Math.sin(a)*10,a,L:5+rnd()*2.5,w:1.3+rnd()*.4,at:T.green[0]+rnd()*.6})}
+leaves.push({x:-12,y:27,a:Math.PI+.25,L:6,w:1.4,at:2.4},{x:12,y:27,a:-.25,L:6,w:1.4,at:2.5});
+const sprigs=[];
+for(let i=0;i<6;i++){const a=Math.PI+(i+.5)/6*Math.PI+(rnd()-.5)*.3,bx=Math.cos(a)*8,by=20+Math.sin(a)*7,pts=[];
+ for(let k=1;k<=4;k++){const o=k%2?.9:-.9;pts.push([bx+Math.cos(a)*k*2.3-Math.sin(a)*o,by+Math.sin(a)*k*2.3+Math.cos(a)*o])}
+ sprigs.push({bx,by,a,len:9.5,pts,at:2.5+i*.12})}
+const gyp=[];
+for(let i=0;i<50;i++){const a=rnd()*6.283,rr=Math.sqrt(rnd()),y=17+Math.sin(a)*rr*12.5;gyp.push({x:Math.cos(a)*rr*16.5,y,ph:rnd()*6.28,at:T.gyp[0]+clamp((29-y)/24,0,1)*(T.gyp[1]-T.gyp[0])})}
+const roseP=(o,t)=>{let p=ease((t-o.op)/T.od);if(t-o.re<2.2)p=Math.min(p,.1+.9*ease((t-o.re)/2.2));return p};
+let tagX=0,tagY=0;
+
+function cell(x,y,t){
+ // ribbon, bow, tails
+ if(t>=T.rib){
+  const fl=t-T.rib<T.fl,K=i=>fl?HOT:P.rib[i];
+  if(Math.hypot(x,(y-40.9)*1.2)<.95)return set('@',K(5));
+  for(const s of[-1,1]){const ex=(x-s*3.3)/3.1,ey=(y-39.9)/1.7,e=Math.hypot(ex,ey);
+   if(e<1)return e>.7?set(Math.abs(ey)>.75?'-':ex<0?'(':')',K(4)):set('~',K(2))}
+  if(y>40.3&&y<41.5&&Math.abs(x)<16.5-(y-26)*.5){const g=t>T.gleam[0]&&t<T.gleam[1]&&Math.abs(x-(-9+18*prog(t,T.gleam[0],T.gleam[1])))<1.2;return set(g?'#':'=',g?'#fff0f6':K(3))}
+  if(t>T.tails[0]&&y>41.4){const len=11*ease(prog(t,T.tails[0],T.tails[1]));
+   if(y<41.4+len)for(const s of[-1,1]){const k=(y-41.4)/11,xc=s*(1+(y-41.4)*.33)+.7*Math.sin(y*.7-t*3.2)*k;
+    if(Math.abs(x-xc)<.55)return set(y>41.4+len-.8?'v':s>0?')':'(',K(4))}}
+ }
+ // tag string
+ if(t>=T.tag){const ax=.6,ay=41.6,bx=tagX+.7,by=tagY+.6,vx=bx-ax,vy=by-ay,L2=vx*vx+vy*vy,u=clamp(((x-ax)*vx+(y-ay)*vy)/L2,0,1);
+  if(Math.hypot(x-ax-u*vx,y-ay-u*vy)<.3)return set(dirc(Math.atan2(vy,vx)),'#b5835a')}
+ // wrap reveal
+ const wv=y>52.6-ease(prog(t,...T.wrap))*48;
+ if(wv){const rim=29.5-.3*Math.abs(x)+.5*Math.sin(x*1.7);
+  if(y>=rim&&y<=52.6){const hw=16.5-(y-26)*.5,ax=Math.abs(x);
+   if(ax<=hw){if(y-rim<.8)return set('~',P.wrap[5]);if(hw-ax<.7)return set(x<0?'\\':'/',P.wrap[5]);
+    const f=Math.sin(Math.atan2(x,56-y)*16+y*.05);
+    return f>.8?set(x<0?'\\':'/',P.wrap[4]):set(f>.1?':':f>-.5?'.':"'",P.wrap[f>.1?3:2])}}}
+ // roses (lowest first = in front)
+ for(const o of roses){if(t<o.ap)continue;const yy=o.y-(1-ease((t-o.ap)/.6))*9,dx=x-o.x,dy=y-yy;
+  if(Math.abs(dx)>o.r||Math.abs(dy)>o.r)continue;
+  if(roseCell(dx,dy,o.r,roseP(o,t),o.spin+t*.05,o.pal)){if(t-o.ap<T.fl)out.k=HOT;return true}}
+ // baby's breath
+ if(y<31&&y>3)for(const g of gyp){if(t<g.at)continue;if(Math.hypot(x-g.x,y-g.y)<.5){const s=Math.sin(t*2.5+g.ph);return set(s>.6?'*':s>-.2?'+':'.',t-g.at<T.fl?HOT:P.gyp[s>.6?3:1])}}
+ // greens
+ for(const l of leaves){if(t<l.at)continue;const g=ease((t-l.at)/.6);if(leafCell(x-l.x,y-l.y,l,g)){if(t-l.at<T.fl)out.k=HOT;return true}}
+ for(const s of sprigs){if(t<s.at)continue;const g=ease((t-s.at)/.6);
+  for(let k=0;k<s.pts.length*g|0;k++){const d=Math.hypot(x-s.pts[k][0],y-s.pts[k][1]);if(d<.85)return set(d<.4?'o':'O',P.euc[d<.4?5:3])}
+  const vx=Math.cos(s.a),vy=Math.sin(s.a),u=(x-s.bx)*vx+(y-s.by)*vy;
+  if(u>0&&u<s.len*g&&Math.abs(-(x-s.bx)*vy+(y-s.by)*vx)<.28)return set(dirc(s.a),P.euc[4])}
+ // tissue behind
+ if(wv){const top=6+.045*x*x+1.3*Math.sin(x*.8);
+  if(y>=top&&y<33&&Math.abs(x)<18.5){if(y-top<.8)return set('~',P.back[4]);const f=Math.sin(x*.9+y*.15);
+   return set(f>.8?'/':f<-.8?'\\':((x*7+y*3)|0)%3?' ':'.',P.back[f>.8||f<-.8?3:2])}}
+ return false;
+}
+
+const bq=$('#bq'),bx=bq.getContext('2d');
+let ch=10,dpr=1,W=0,H=0;
+function fitBq(){W=bq.clientWidth;ch=W/(C*AS);H=ch*R;dpr=Math.min(devicePixelRatio||1,2);bq.width=W*dpr;bq.height=H*dpr;bq.style.height=H+'px'}
+const roBq=new ResizeObserver(fitBq);roBq.observe(bq);
+
+const petals=[];
+const toScreen=(x,y,sw)=>{const c=Math.cos(sw),s=Math.sin(sw),q=y-52;return[x*c-q*s,x*s+q*c+52]};
+const toBq=(x,y,sw)=>{const c=Math.cos(sw),s=Math.sin(sw),q=y-52;return[x*c+q*s,-x*s+q*c+52]};
+const petal=(x,y,pal,burst)=>petals.push({x,y,vx:burst?(rnd()-.5)*9:(rnd()-.5)*1.5,vy:burst?-rnd()*7-1:rnd(),c:"•'`,o*"[rnd()*6|0],k:pal[2+(rnd()*3|0)],ph:rnd()*6});
+
+let t0=performance.now()-(RM?17000:0),last=performance.now(),tilt=0,tiltT=0,ptr=null,nextFall=0,sw=0,inView=true;
+new IntersectionObserver(e=>inView=e[0].isIntersecting).observe(bq);
+
+function drawBq(t,dt){
+ tilt+=(tiltT-tilt)*Math.min(1,dt*3);
+ sw=.025*Math.sin(t*.6)+tilt*.07;
+ tagX=7+.5*Math.sin(t*1.3);
+ const u=t-T.tag;tagY=44.5-(u<0?30:16*Math.exp(-4*u)*Math.cos(7*u));
+ bx.setTransform(dpr,0,0,dpr,0,0);bx.clearRect(0,0,W,H);
+ bx.font=`${ch*.95}px "JetBrains Mono",monospace`;bx.textAlign='center';bx.textBaseline='middle';
+ const cw=ch*AS,cs=Math.cos(sw),sn=Math.sin(sw);
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){
+  const px=(c+.5-C/2)*AS,qy=r+.5-52,x=px*cs+qy*sn,y=-px*sn+qy*cs+52;
+  if(!cell(x,y,t)||out.c===' ')continue;
+  if(ptr&&Math.hypot(px-ptr[0],r+.5-ptr[1])<2.6&&Math.random()<.6)out.c=POOL[Math.random()*POOL.length|0];
+  bx.fillStyle=out.k;bx.fillText(out.c,(c+.5)*cw,(r+.5)*ch);
+ }
+ // tag
+ if(t>=T.tag){const[sx,sy]=toScreen(tagX,tagY,sw);bx.save();bx.translate(sx*ch+W/2,sy*ch);bx.rotate(sw+.07*Math.sin(t*1.6));
+  bx.font=`italic 600 ${ch*1.35}px "Cormorant Garamond",serif`;const tw=bx.measureText(TEXTO.etiqueta).width;
+  const w=tw+3.6*ch,h=3.3*ch;bx.beginPath();bx.moveTo(0,ch*.9);bx.lineTo(ch*.9,0);bx.lineTo(w,0);bx.lineTo(w,h);bx.lineTo(ch*.9,h);bx.lineTo(0,h-ch*.9);bx.closePath();
+  bx.fillStyle='#fbe7d3';bx.fill();bx.strokeStyle='#c99b74';bx.lineWidth=Math.max(1,ch*.1);bx.stroke();
+  bx.beginPath();bx.arc(ch*.8,ch*.65,ch*.22,0,7);bx.fillStyle='#c99b74';bx.fill();
+  bx.fillStyle='#a3305e';bx.textAlign='left';bx.fillText(TEXTO.etiqueta,ch*1.7,h/2+ch*.05);
+  const b=1+.18*Math.max(0,Math.sin(t*6))**8;bx.translate(ch*2.5+tw,h/2);bx.scale(b,b);bx.fillStyle='#e0357a';bx.textAlign='center';bx.fillText('♡',0,0);bx.restore()}
+ // petals
+ if(t>T.fall&&t>nextFall&&!RM){nextFall=t+.5+Math.random()*.6;const o=roses[Math.random()*roses.length|0];const[sx,sy]=toScreen(o.x,o.y,sw);petal(sx,sy,o.pal,false)}
+ bx.font=`${ch}px "JetBrains Mono",monospace`;bx.textAlign='center';
+ for(let i=petals.length;i--;){const p=petals[i];p.vy=Math.min(p.vy+dt*4,3.5);p.vx+=Math.sin(t*2+p.ph)*dt*2;p.vx*=.98;p.x+=p.vx*dt;p.y+=p.vy*dt;
+  if(p.y>R+2){petals.splice(i,1);continue}bx.fillStyle=p.k;bx.fillText(p.c,p.x*ch+W/2,p.y*ch)}
+}
+
+const ptrUnits=e=>{const b=bq.getBoundingClientRect();return[(e.clientX-b.left-W/2)/ch,(e.clientY-b.top)/ch]};
+bq.addEventListener('pointermove',e=>{ptr=ptrUnits(e);tiltT=clamp(ptr[0]/18,-1,1)});
+bq.addEventListener('pointerleave',()=>{ptr=null;tiltT=0});
+bq.addEventListener('click',e=>{
+ const t=(performance.now()-t0)/1000,[ux,uy]=ptrUnits(e),[x,y]=toBq(ux,uy,sw);
+ let best=null,bd=9;for(const o of roses){const d=Math.hypot(x-o.x,y-o.y);if(d<o.r*1.1&&d<bd&&t>o.ap){bd=d;best=o}}
+ if(best){best.re=t;for(let i=0;i<12;i++)petal(ux,uy,best.pal,true);chime(NOTES[roses.indexOf(best)%6]);}
+ else{for(let i=0;i<8;i++)petal(ux,uy,P.gyp,true);chime(1318.5,.6,.04)}
+});
+
+// ---------- hero text ----------
+const nm=$('#name');nm.setAttribute('aria-label',TEXTO.nombre);nm.innerHTML=[...TEXTO.nombre].map((c,i)=>`<span aria-hidden="true" style="animation-delay:${.3+i*.18}s">${c}</span>`).join('');
+const tr=$('#trust');tr.setAttribute('aria-label',tr.textContent);tr.innerHTML=tr.innerHTML.replace(/(<b>)?([^\s<]+)(<\/b>)?/g,(m,a,w,b)=>`<span class="w" aria-hidden="true">${a||''}${w}${b||''}</span>`);
+tr.querySelectorAll('.w').forEach((w,i)=>setTimeout(()=>w.classList.add('on'),RM?0:2200+i*260));
+
+// ---------- day ----------
+const[y0,m0,d0,h1,n1]=TEXTO.sustentacion,D=(h,m)=>new Date(y0,m0,d0,h,m);
+const S=[D(0,0),D(h1,n1),new Date(...TEXTO.comida),new Date(new Date(...TEXTO.comida).getTime()+3.5*36e5)];
+const steps=[...document.querySelectorAll('#steps li')];
+const fmt=ms=>{const m=Math.round(ms/60000),h=Math.floor(m/60);return h?`${h} h ${m%60} min`:`${m} min`};
+function day(){
+ const n=new Date();let i=0;while(i<3&&n>=S[i+1])i++;
+ steps.forEach((li,j)=>li.className=j<i?'done':j===i?'now':'');
+ const H=TEXTO.horario;let e,f='';
+ if(n<S[0]){const d=Math.ceil((S[0]-n)/864e5);e=H.antes;f=`${d} día${d>1?'s':''}`}
+ else if(i===0){e=H.manana;f=fmt(S[1]-n)}
+ else e=[,H.durante,H.comida,H.despues][i];
+ const r=s=>s.replace('{t}',f);
+ $('#dayT').innerHTML=r(e.titulo);$('#count').innerHTML=r(e.grande);$('#dayS').innerHTML=r(e.sub);$('#chip').innerHTML=r(e.chip);
+}
+day();setInterval(day,30000);
+
+// ---------- breathe ----------
+const br=$('#br'),bc=br.getContext('2d'),BC=34,BR=21;let bch=10,bW=0,bH=0;
+function fitBr(){bW=br.clientWidth;bch=bW/(BC*AS);bH=bch*BR;br.width=bW*dpr;br.height=bH*dpr;br.style.height=bH+'px'}
+const roBr=new ResizeObserver(fitBr);roBr.observe(br);
+const bl=[{x:-1,y:17,a:Math.PI+.45,L:8,w:1.6},{x:1,y:17,a:-.45,L:8,w:1.6}];
+const MANTRAS=TEXTO.mantras,RS=TEXTO.respira;$('#mantra').innerHTML=MANTRAS[0];
+let breath=0,holding=false,full=false,mi=0;
+const hold=$('#hold'),cue=$('#cue'),mantra=$('#mantra');
+const down=e=>{e.preventDefault();holding=true;hold.classList.add('down');try{ac=ac||new AudioContext()}catch(_){}};
+const up=()=>{holding=false;hold.classList.remove('down')};
+hold.addEventListener('pointerdown',down);addEventListener('pointerup',up);hold.addEventListener('pointercancel',up);
+hold.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)down(e)});hold.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')up()});
+hold.addEventListener('contextmenu',e=>e.preventDefault());
+function drawBr(t,dt){
+ breath=clamp(breath+(holding?dt/4:-dt/5),0,1);
+ if(holding)cue.textContent=breath<1?RS.inhala:RS.sosten;else if(breath>0)cue.textContent=RS.exhala;
+ if(breath>=.97)full=true;
+ if(full&&breath<=.03){full=false;mi=(mi+1)%MANTRAS.length;mantra.style.opacity=0;setTimeout(()=>{mantra.innerHTML=MANTRAS[mi];mantra.style.opacity=1},500);cue.textContent=RS.otra;chime(NOTES[mi%6],1.4,.05)}
+ bc.setTransform(dpr,0,0,dpr,0,0);bc.clearRect(0,0,bW,bH);bc.font=`${bch*.95}px "JetBrains Mono",monospace`;bc.textAlign='center';bc.textBaseline='middle';
+ const r=5.5+3.5*breath,p=.3+.7*breath,cw=bch*AS;
+ for(let y=0;y<BR;y++)for(let c=0;c<BC;c++){const x=(c+.5-BC/2)*AS,yy=y+.5;
+  if(!(roseCell(x,yy-9,r,p,t*.3,P.blush)||leafCell(x-bl[0].x,yy-bl[0].y,bl[0],1)||leafCell(x-bl[1].x,yy-bl[1].y,bl[1],1)||(x>-.35&&x<0&&yy>9&&set('|',P.leaf[4])))||out.c===' ')continue;
+  bc.fillStyle=out.k;bc.fillText(out.c,(c+.5)*cw,(y+.5)*bch)}
+}
+
+// ---------- stickers ----------
+document.querySelectorAll('.stk').forEach(f=>f.addEventListener('click',()=>{f.classList.add('pop');chime(783.99,.5,.04);setTimeout(()=>f.classList.remove('pop'),600)}));
+
+// ---------- polaroids ----------
+const pile=$('#pile');let busy=false;
+pile.addEventListener('click',()=>{if(busy||RM&&!pile.lastElementChild)return;busy=true;const top=pile.lastElementChild,r=top.style.getPropertyValue('--r');
+ top.animate([{transform:`rotate(${r})`},{transform:'translate(70%,-12%) rotate(18deg)'}],{duration:380,easing:'cubic-bezier(.4,0,.6,1)'}).onfinish=()=>{
+  pile.prepend(top);top.animate([{transform:'translate(70%,-12%) rotate(18deg)'},{transform:`rotate(${r})`}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>busy=false};
+ chime(659.25,.4,.035)});
+
+// ---------- letter ----------
+const env=$('#env');
+env.addEventListener('click',()=>{if(env.classList.contains('open'))return;env.classList.add('open');env.setAttribute('aria-expanded','true');env.querySelector('.tap').textContent='';
+ setTimeout(()=>{$('#wl').classList.add('open');[523.25,659.25,783.99].forEach((f,i)=>setTimeout(()=>chime(f,1.2,.04),i*140))},RM?0:700)});
+
+// ---------- fx: trail + caps ----------
+const fx=$('#fx'),fc=fx.getContext('2d');let fW=0,fH=0;
+const fitFx=()=>{fW=innerWidth;fH=innerHeight;fx.width=fW*dpr;fx.height=fH*dpr};fitFx();addEventListener('resize',fitFx);
+const sparks=[],caps=[];
+const SC=['✦','·','*','+','♡'],SK=['#f48fb5','#e0457f','#c79ae0','#f7b28f','#ffd0e0'];
+if(!RM&&matchMedia('(pointer:fine)').matches){let lt=0;addEventListener('pointermove',e=>{const n=performance.now();if(n-lt<40)return;lt=n;
+ sparks.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*30,vy:Math.random()*20+10,c:SC[Math.random()*5|0],k:SK[Math.random()*5|0],l:0,m:.9,s:12+Math.random()*6})})}
+const CAP=[' _______ ','/_______\\',' |_____| \\','          *'];
+$('#throw').addEventListener('click',e=>{
+ const b=e.currentTarget.getBoundingClientRect(),x0=b.left+b.width/2,y0=b.top;
+ for(let i=0;i<(RM?0:12);i++)caps.push({x:x0,y:y0,vx:(Math.random()-.5)*fW*.9,vy:-(Math.random()*.5+.75)*fH*1.15,r:0,vr:(Math.random()-.5)*6,k:['#d23f77','#a3305e','#c13a6c'][i%3],l:0});
+ for(let i=0;i<(RM?0:90);i++)sparks.push({x:x0,y:y0,vx:(Math.random()-.5)*900,vy:-Math.random()*900-200,c:SC[Math.random()*5|0],k:SK[Math.random()*5|0],l:0,m:2.6,s:14+Math.random()*10,g:1});
+ [523.25,659.25,783.99,1046.5].forEach((f,i)=>setTimeout(()=>chime(f,1.4,.05),i*120));
+ e.currentTarget.textContent=TEXTO.final.otra;
+});
+function drawFx(dt){
+ fc.setTransform(dpr,0,0,dpr,0,0);fc.clearRect(0,0,fW,fH);fc.textAlign='center';fc.textBaseline='middle';
+ for(let i=sparks.length;i--;){const s=sparks[i];s.l+=dt;if(s.l>s.m){sparks.splice(i,1);continue}
+  if(s.g){s.vy+=900*dt;s.vx*=.985}s.x+=s.vx*dt;s.y+=s.vy*dt;fc.globalAlpha=1-s.l/s.m;fc.fillStyle=s.k;fc.font=`${s.s}px "JetBrains Mono",monospace`;fc.fillText(s.c,s.x,s.y)}
+ fc.font='700 15px "JetBrains Mono",monospace';fc.textAlign='left';
+ for(let i=caps.length;i--;){const c=caps[i];c.l+=dt;c.vy+=fH*1.1*dt;c.x+=c.vx*dt*.5;c.y+=c.vy*dt*.5;c.r+=c.vr*dt;
+  if(c.y>fH+100&&c.vy>0){caps.splice(i,1);continue}fc.globalAlpha=1;fc.save();fc.translate(c.x,c.y);fc.rotate(c.r);fc.fillStyle=c.k;CAP.forEach((l,j)=>fc.fillText(l,-40,(j-1.5)*16));fc.restore()}
+ fc.globalAlpha=1;
+}
+
+// ---------- reveal ----------
+const ioRv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ioRv.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>ioRv.observe(el));
+
+// ---------- loop ----------
+function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;const t=(n-t0)/1000;
+ if(inView)drawBq(t,dt);drawBr(t,dt);drawFx(dt);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
